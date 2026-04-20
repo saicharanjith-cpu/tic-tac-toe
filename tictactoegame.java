@@ -1,12 +1,16 @@
 import java.util.Random;
+import java.util.Scanner;
 
-public class tictactoegame {
+public class tictactoeapp  
+{
 
     static char[][] board = new char[3][3];
 
     static char humanSymbol;
     static char computerSymbol;
     static char currentPlayer;
+
+    static Scanner scanner = new Scanner(System.in);
 
     // Initialize board
     public static void initializeBoard() {
@@ -50,9 +54,19 @@ public class tictactoegame {
         System.out.println("First turn: " + currentPlayer);
     }
 
+    // UC3: Get user input
+    public static int getUserInput() {
+        System.out.print("Enter your move (1-9): ");
+        int slot = scanner.nextInt();
+        return slot;
+    }
+
     public static void main(String[] args) {
         initializeBoard();   // UC1
-        printBoard();        // Display board
+        printBoard();
         tossAndAssign();     // UC2
+
+        int userMove = getUserInput(); // UC3
+        System.out.println("You selected slot: " + userMove);
     }
 }
